@@ -1,0 +1,56 @@
+{
+  "name": "docusaurus-plugin-world-clock",
+  "version": "0.1.0",
+  "description": "An Omarchy-style world clock for the Docusaurus navbar: a globe icon that opens a popup of configurable, persistent clocks.",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "types": "src/plugin-world-clock.d.ts",
+  "files": [
+    "lib",
+    "src"
+  ],
+  "keywords": [
+    "docusaurus",
+    "docusaurus-plugin",
+    "world-clock",
+    "timezone",
+    "navbar"
+  ],
+  "scripts": {
+    "build": "rm -rf lib && tsc -p tsconfig.server.json && tsc -p tsconfig.client.json && node scripts/copy-assets.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepare": "npm run build",
+    "smoke": "node scripts/smoke-test.mjs"
+  },
+  "dependencies": {
+    "@docusaurus/utils-validation": "^3.0.0",
+    "clsx": "^2.0.0"
+  },
+  "peerDependencies": {
+    "@docusaurus/core": "^3.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "engines": {
+    "node": ">=18.0"
+  },
+  "devDependencies": {
+    "@docusaurus/core": "^3.10.2",
+    "@docusaurus/module-type-aliases": "^3.10.2",
+    "@docusaurus/theme-classic": "^3.10.2",
+    "@docusaurus/types": "^3.10.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "jsdom": "^31.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pulkjr/global-clocks.git"
+  }
+}

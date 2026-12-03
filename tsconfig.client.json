@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "lib/theme",
+    "rootDir": "src/theme",
+    "declaration": false,
+    "noEmit": false
+  },
+  "include": ["src/theme", "src/plugin-world-clock.d.ts"]
+}

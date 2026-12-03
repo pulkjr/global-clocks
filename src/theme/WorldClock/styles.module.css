@@ -1,0 +1,448 @@
+/* ---------- Navbar trigger ---------- */
+.root {
+  /* Keep navbar__item's display so Docusaurus can hide it on mobile. */
+  position: relative;
+}
+
+.trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ifm-navbar-link-color);
+  cursor: pointer;
+  transition: color var(--ifm-transition-fast), background var(--ifm-transition-fast);
+}
+
+.trigger:hover {
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-navbar-link-hover-color);
+}
+
+/* Underline under the globe while the popup is open, as in Omarchy's bar. */
+.triggerOpen {
+  color: var(--ifm-color-primary);
+}
+
+.triggerOpen::after {
+  content: '';
+  position: absolute;
+  bottom: -0.3rem;
+  left: 50%;
+  width: 1.1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ifm-color-primary);
+  transform: translateX(-50%);
+}
+
+.trigger:focus-visible,
+.iconButton:focus-visible,
+.formatToggle:focus-visible,
+.addCity:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Panel ---------- */
+.panel {
+  --wc-card-bg: var(--ifm-color-emphasis-100);
+  --wc-muted: var(--ifm-color-emphasis-600);
+  --wc-faint: var(--ifm-color-emphasis-500);
+  --wc-track: var(--ifm-color-emphasis-300);
+  --wc-track-day: var(--ifm-color-emphasis-500);
+  --wc-sun: #e8c32a;
+  --wc-moon-light: #e6e6e6;
+  --wc-moon-dark: #6b6f78;
+  --wc-globe-ocean: var(--ifm-color-emphasis-200);
+  --wc-globe-land: var(--ifm-color-emphasis-600);
+  --wc-globe-ring: var(--ifm-color-emphasis-700);
+
+  position: relative;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.875rem;
+  color: var(--ifm-font-color-base);
+}
+
+:global([data-theme='dark']) .panel {
+  --wc-faint: var(--ifm-color-emphasis-400);
+  --wc-track: var(--ifm-color-emphasis-200);
+  --wc-track-day: var(--ifm-color-emphasis-400);
+}
+
+.panel:focus {
+  outline: none;
+}
+
+.popover {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  z-index: var(--ifm-z-index-dropdown);
+  width: 24rem;
+  max-width: calc(100vw - 1rem);
+  max-height: calc(100vh - var(--ifm-navbar-height) - 1rem);
+  overflow-y: auto;
+  padding: 0.75rem 1.1rem 1.1rem;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  box-shadow: var(--ifm-global-shadow-md);
+}
+
+.alignRight {
+  right: 0;
+}
+
+.alignLeft {
+  left: 0;
+}
+
+.panelMobile {
+  padding: 0.5rem 0.25rem 0.75rem;
+}
+
+.mobileToggle {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Corner controls: 12h/24h and edit */
+.controls {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 0.15rem;
+  align-items: center;
+}
+
+.popover .controls {
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.formatToggle {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  background: transparent;
+  color: var(--wc-muted);
+  font: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.formatToggle:hover {
+  border-color: var(--ifm-color-emphasis-500);
+  color: var(--ifm-font-color-base);
+}
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ifm-global-radius);
+  background: transparent;
+  color: var(--wc-muted);
+  cursor: pointer;
+}
+
+.iconButton:hover:not(:disabled),
+.iconButtonActive {
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-font-color-base);
+}
+
+.iconButton:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.danger:hover:not(:disabled) {
+  color: var(--ifm-color-danger);
+}
+
+/* ---------- Header ---------- */
+.header {
+  margin-bottom: 1.1rem;
+  /* Leave room above for the corner controls. */
+  padding-top: 1.6rem;
+  text-align: center;
+}
+
+.here {
+  margin: 0 0 0.4rem;
+  color: var(--wc-muted);
+  font-size: 0.8rem;
+}
+
+.title {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-family: inherit;
+  font-size: 1.35rem;
+  font-weight: var(--ifm-font-weight-semibold);
+  letter-spacing: 0.02em;
+}
+
+.titleGlobe {
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+}
+
+/* ---------- City cards ---------- */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  margin: 0;
+  padding: 0.9rem 1rem 1rem;
+  background: var(--wc-card-bg);
+  border-radius: var(--ifm-global-radius);
+}
+
+.cardTop {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.city {
+  overflow: hidden;
+  font-size: 1.1rem;
+  font-weight: var(--ifm-font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.time {
+  flex: none;
+  font-size: 1.6rem;
+  font-weight: var(--ifm-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.period {
+  margin-left: 0.3rem;
+  color: var(--wc-muted);
+  font-size: 0.85rem;
+  font-weight: var(--ifm-font-weight-normal);
+}
+
+.cardMeta {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+}
+
+.date {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  color: var(--wc-faint);
+}
+
+.dayBadge {
+  color: var(--wc-muted);
+}
+
+.zone {
+  flex: none;
+  color: var(--wc-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cardActions {
+  display: inline-flex;
+  flex: none;
+  gap: 0.1rem;
+  align-self: center;
+}
+
+/* 24h track: lighter segment is daylight, marker is "now" */
+.track {
+  position: relative;
+  height: 4px;
+  margin-top: 1rem;
+  border-radius: 999px;
+  background: var(--wc-track);
+}
+
+.trackDay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: var(--wc-track-day);
+}
+
+.marker {
+  position: absolute;
+  top: 50%;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.sun {
+  background: var(--wc-sun);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--wc-sun) 20%, transparent);
+}
+
+.moon {
+  background: linear-gradient(90deg, var(--wc-moon-light) 50%, var(--wc-moon-dark) 50%);
+  box-shadow: inset 0 0 0 1.5px var(--wc-moon-light);
+}
+
+/* ---------- Add a city ---------- */
+.addCity {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.65rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: var(--ifm-global-radius);
+  background: transparent;
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.addCity:hover {
+  border-color: var(--ifm-color-emphasis-600);
+  background: var(--ifm-color-emphasis-100);
+}
+
+.addForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: var(--ifm-global-radius);
+}
+
+.labelInput,
+.input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+}
+
+.labelInput {
+  font-size: 1rem;
+  font-weight: var(--ifm-font-weight-semibold);
+}
+
+.labelInput:focus,
+.input:focus {
+  border-color: var(--ifm-color-primary);
+  outline: none;
+}
+
+.formButtons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.addButton,
+.ghostButton {
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--ifm-global-radius);
+  font: inherit;
+  cursor: pointer;
+}
+
+.addButton {
+  border: 1px solid var(--ifm-color-primary);
+  background: var(--ifm-color-primary);
+  color: var(--ifm-background-surface-color);
+}
+
+.addButton:hover {
+  background: var(--ifm-color-primary-dark);
+}
+
+.ghostButton {
+  border: 1px solid var(--ifm-color-emphasis-400);
+  background: transparent;
+  color: var(--ifm-font-color-base);
+}
+
+.error {
+  margin: 0;
+  color: var(--ifm-color-danger);
+  font-size: 0.75rem;
+}
+
+.empty {
+  margin: 0;
+  color: var(--wc-muted);
+  text-align: center;
+}
+
+.linkButton {
+  display: block;
+  margin: 0.6rem auto 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ifm-link-color);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.linkButton:hover {
+  text-decoration: underline;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
